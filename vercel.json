@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "regions": ["sin1"],
+  "schedules": {
+    "vietlott-sync-draws-daily": {
+      "schedule": "0 1 * * *",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "path": "/api/cron/sync-draws",
+      "requestMethod": "GET"
+    }
+  }
+}

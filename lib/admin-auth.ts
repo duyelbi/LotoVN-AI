@@ -1,10 +1,9 @@
 import { getApps, initializeApp, App } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 
-// Trên Cloud Run, initializeApp() không tham số tự dùng Application Default
-// Credentials từ service account đã gắn sẵn — không cần key JSON riêng.
-// Ở local dev cần chạy `gcloud auth application-default login` một lần
-// (xem AGENTS.md, phần "Trang Admin").
+// verifyIdToken only needs a projectId: it checks the signature against Google's
+// public certs, so no service account key is required on Vercel. Any other
+// firebase-admin API would need real credentials (see AGENTS.md, "Trang Admin").
 let adminApp: App | null = null;
 function getAdminApp(): App {
   if (!adminApp) {
